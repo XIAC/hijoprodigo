@@ -105,4 +105,8 @@ elif opcion == 2:
 elif opcion == 3:
     jugador.ahorrar()
 else:
-    print("Esta opcion es invalida")   
+    print("⚠️  Opción no válida. Por favor elige 1, 2 o 3.")  
+print("\n=====================")
+print("El dinero se acabó")              
+print(f"Su nivel de arrepentimiento está en: {jugador.arrepentimiento}")
+print("=====================")
