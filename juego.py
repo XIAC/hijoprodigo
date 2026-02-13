@@ -94,10 +94,15 @@ while jugador.dinero > 0:
     
 print("El dinero se acabo")              
 print("Su nivel de arrepentimiento esta en :" , jugador.arrepentimiento)      
-                
-            
+
+# Manejamos opciones que no estan en la lista para que el programa no se rompa :)    
+def obtener_opcion():
+    try:
+        return int(input("Elige una opción: "))
+    except ValueError:
+        return 0
 # -----
-opcion = int(input("Elige una opcion: "))
+opcion = obtener_opcion()
 if opcion == 1:
     jugador.gastar_todo()
 elif opcion == 2:
