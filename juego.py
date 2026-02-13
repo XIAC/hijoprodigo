@@ -71,9 +71,11 @@ class HijoProdigo :
         
     def ahorrar(self):
         self.dinero += 20
-        
+        # Costo de trabajar es el aumento de hambre generalmente
     def trabajar(self):
         self.dinero += 15
+        self.hambre += 10 # Costo de trabajar
+        print(f"Trabajaste duro. Ganaste 15 monedas pero tu hambre subió a {self.hambre}")
     
     def reflexionar(self):
         if self.hambre > 40:
