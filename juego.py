@@ -67,7 +67,7 @@ class HijoProdigo :
         
     def invertir(self):
         self.dinero += 20
-        print(f"has invertido sabiamente tu dinero : {self.dinero}")      
+        print(f"Has invertido sabiamente tu dinero : {self.dinero}")      
         
     def ahorrar(self):
         self.dinero += 20
@@ -81,7 +81,7 @@ class HijoProdigo :
 
 jugador =  HijoProdigo(input("Ingrese su nombre: "))      #guardar lo que se escribe
 
-print(f"{jugador.nombre} ha recibido su herencia") #100            
+print(f"{jugador.nombre} Aqui tienes tu herencia, hijo") #100            
 print(f"Dispone de este monto: {jugador.dinero}")
 print(f"Incia con una dignidad de : {jugador.dignidad}")
 print(f"Incia con un hambre de : {jugador.hambre}")                
