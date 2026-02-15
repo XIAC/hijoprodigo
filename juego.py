@@ -1,108 +1,92 @@
-# #hijo prodigo
-# nombre = input("Ingrese su nombre: ") #guardar lo que se escribe
-# #variables
-# dinero = 100
-# dignidad = 50
-# hambre = 0
+# hijo prodigo en POO
 
-# print(f"{nombre} ha recibido su herencia") #100
-# print ("Que desea hacer con su herencia?")
-# print ("1. Gastarlo todo en fiestas")
-# print ("2. Invertir")
-# print ("3. Ahorrar")
+class HijoProdigo:
 
-# opcion = int(input("Elige una opcion: "))
-# if opcion == 1:
-#     dinero = 0
-#     dignidad -=20
-#     hambre += 50
-# elif opcion == 2:
-#     dinero +=20
-# elif opcion == 3:
-#     print("Muy bien usted esta ahorrando") 
-# else:
-#     print("Esta opcion es invalida")      
-    
-# # gastar(dinero, dignidad)
-# # trabajar(dinero, hambre)
-# def gastar(dinero, dignidad):
-#     dinero -= 30
-#     dignidad -=10
-#     return dinero, hambre
-
-# def trabajar(dinero, hambre):
-#     dinero += 15
-#     hambre += 5
-#     return dinero, hambre
-    
-# #bucle
-# while dinero > 0:
-#     print("“Sigues viviendo lejos de casa…”")
-#     dinero -= 10
-# -------------OBJETOS
-# HijoProdigo
-# Debe incluir:
-# Atributos:
-# nombre
-# dinero
-# dignidad
-# hambre
-# arrepentimiento
-class HijoProdigo : 
     def __init__(self, nombre):
-        self.nombre =  nombre
+        self.nombre = nombre
         self.dinero = 100
         self.dignidad = 50
         self.hambre = 0
-        self.arrepentimiento =0 
-# gastar_todo()
-# invertir()
-# ahorrar()
-# trabajar()
-# reflexionar()
+        self.arrepentimiento = 0
+
+    # -------- METODOS --------
+
     def gastar_todo(self):
+        print("Te fuiste de Fiestuki ")
         self.dinero = 0
-        self.dignidad -=20
-        self.hambre += 50
-        
+        self.dignidad -= 20
+        self.hambre += 40
+        print("Gastaste todo tu dinero en diversión y excesos.")
+        print("Ahora te sientes más vacío que antes...")
+
+
     def invertir(self):
-        self.dinero += 20
-        print(f"has invertido sabiamente tu dinero : {self.dinero}")      
+        print("Invertiste tu dinero ")
+        self.dinero += 30
+        self.dignidad += 10
+        print("La inversión salió bien y ganaste algo extra.")
         
     def ahorrar(self):
-        self.dinero += 20
+        print("Decidiste ahorrar ")
+        self.dignidad += 5
+        print("Te sientes orgulloso por ser responsable.")
         
     def trabajar(self):
-        self.dinero += 15
-    
+        print("Trabajaste duro ")
+        self.dinero += 20
+        self.hambre += 15
+        print("Ganaste algo de dinero, pero estás cansado y hambriento.")
+
     def reflexionar(self):
+        print(" Te sentaste a pensar en tu vida...")
         if self.hambre > 40:
-            self.arrepentimiento += 10
+            self.arrepentimiento += 20
+            print("El hambre te hace pensar en tu hogar...")
+            print("Empiezas a sentir arrepentimiento ")
+        else:
+            print("Aún no sientes suficiente necesidad de volver.")
 
-jugador =  HijoProdigo(input("Ingrese su nombre: "))      #guardar lo que se escribe
+    def mostrar_estado(self):
+        print("\nEstado actual:")
+        print("Dinero:", self.dinero)
+        print("Dignidad:", self.dignidad)
+        print("Hambre:", self.hambre)
+        print("Arrepentimiento:", self.arrepentimiento)
 
-print(f"{jugador.nombre} ha recibido su herencia") #100            
-print(f"Dispone de este monto: {jugador.dinero}")
-print(f"Incia con una dignidad de : {jugador.dignidad}")
-print(f"Incia con un hambre de : {jugador.hambre}")                
 
-while jugador.dinero > 0:
-    print("“Sigues viviendo lejos de casa…”")
-    # jugador.dinero -= 10  
-    jugador.gastar_todo() 
-    jugador.reflexionar()
-    
-print("El dinero se acabo")              
-print("Su nivel de arrepentimiento esta en :" , jugador.arrepentimiento)      
-                
-            
-# -----
-opcion = int(input("Elige una opcion: "))
-if opcion == 1:
-    jugador.gastar_todo()
-elif opcion == 2:
-    jugador.invertir()
-elif opcion == 3:
-    jugador.ahorrar()
-else:
-    print("Esta opcion es invalida")   
+# -------- PROGRAMA PRINCIPAL --------
+
+nombre = input("Ingrese su nombre : ")
+hijo = HijoProdigo(nombre)
+
+while hijo.dinero > 0:
+
+    print("\nSigues viviendo lejos de casa...")
+    hijo.mostrar_estado()
+
+    print("\n1. Gastar todo")
+    print("2. Invertir")
+    print("3. Ahorrar")
+    print("4. Trabajar")
+    print("5. Reflexionar")
+
+    opcion = input("Elige una opción: ")
+
+    if opcion == "1":
+        hijo.gastar_todo()
+    elif opcion == "2":
+        hijo.invertir()
+    elif opcion == "3":
+        hijo.ahorrar()
+    elif opcion == "4":
+        hijo.trabajar()
+    elif opcion == "5":
+        hijo.reflexionar()
+    else:
+        print("Opción inválida")
+
+    # Restar 10 monedas cada ciclo
+    hijo.dinero -= 10
+
+print("\nTe quedaste sin dinero  no debiste hacerlo insensato ")
+print("Fin del juego .")
