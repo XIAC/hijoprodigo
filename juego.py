@@ -48,6 +48,18 @@
 # dignidad
 # hambre
 # arrepentimiento
+class Padre:
+    def __init__(self, nombre):
+        self.nombre = nombre
+        
+    def recibir_hijo(self, hijo):
+        if hijo.arrepentimiento >= 10:
+            print(f"{self.nombre} recibe con amor a {hijo.nombre}")
+            hijo.dignidad = 100
+            hijo.hambre = 0
+            hijo.dinero += 50
+        else:
+            print(f"{self.nombre} aún espera que {hijo.nombre} reflexione más")
 class HijoProdigo : 
     def __init__(self, nombre):
         self.nombre =  nombre
@@ -105,4 +117,12 @@ elif opcion == 2:
 elif opcion == 3:
     jugador.ahorrar()
 else:
-    print("Esta opcion es invalida")   
+    print("Esta opcion es invalida")
+
+padre = Padre("Padre misericordioso")
+padre.recibir_hijo(jugador)
+
+print("Estado final del jugador:")
+print("Dinero:", jugador.dinero)
+print("Dignidad:", jugador.dignidad)
+print("Hambre:", jugador.hambre)
