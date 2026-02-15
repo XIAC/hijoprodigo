@@ -55,11 +55,17 @@ class HijoProdigo :
         self.dignidad = 50
         self.hambre = 0
         self.arrepentimiento =0 
+        #medidor de tiempo 
+        self.dias = 0
+
 # gastar_todo()
 # invertir()
 # ahorrar()
 # trabajar()
 # reflexionar()
+# pasar_dia()
+  
+
     def gastar_todo(self):
         self.dinero = 0
         self.dignidad -=20
@@ -78,6 +84,17 @@ class HijoProdigo :
     def reflexionar(self):
         if self.hambre > 40:
             self.arrepentimiento += 10
+    
+    def pasar_dia(self, trabajo=False):
+        self.dias += 1
+        self.hambre += 5
+
+        if not trabajo:
+         self.dignidad -= 5
+
+        if  self.hambre >= 40:
+         self.arrepentimiento += 5
+    
 
 jugador =  HijoProdigo(input("Ingrese su nombre: "))      #guardar lo que se escribe
 
@@ -86,23 +103,42 @@ print(f"Dispone de este monto: {jugador.dinero}")
 print(f"Incia con una dignidad de : {jugador.dignidad}")
 print(f"Incia con un hambre de : {jugador.hambre}")                
 
-while jugador.dinero > 0:
+while jugador.dinero > 0 and jugador.hambre < 100:
     print("“Sigues viviendo lejos de casa…”")
+    print(f"Día {jugador.dias + 1}")
+    print("\nEstado actual:")
+    print("Dinero:", jugador.dinero)
+    print("Dignidad:", jugador.dignidad)
+    print("Hambre:", jugador.hambre)
+    print("Arrepentimiento:", jugador.arrepentimiento)
+
+    print("\n¿Qué deseas hacer hoy?")
+    print("1. Trabajar")
+    print("2. Gastar todo en fiestas")
+    print("3. No hacer nada")
+
+
+
     # jugador.dinero -= 10  
     jugador.gastar_todo() 
     jugador.reflexionar()
-    
-print("El dinero se acabo")              
-print("Su nivel de arrepentimiento esta en :" , jugador.arrepentimiento)      
-                
-            
+        
+                           
 # -----
 opcion = int(input("Elige una opcion: "))
 if opcion == 1:
-    jugador.gastar_todo()
+        jugador.trabajar()
+        jugador.pasar_dia(trabajo=True)
+
 elif opcion == 2:
-    jugador.invertir()
-elif opcion == 3:
-    jugador.ahorrar()
+        jugador.gastar_todo()
+        jugador.pasar_dia()
 else:
-    print("Esta opcion es invalida")   
+        jugador.pasar_dia()
+
+print("\n===== FIN DEL JUEGO =====")
+print("Días vividos lejos de casa:", jugador.dias)
+print("Dinero final:", jugador.dinero)
+print("Dignidad final:", jugador.dignidad)
+print("Hambre final:", jugador.hambre)
+print("Arrepentimiento final:", jugador.arrepentimiento)
