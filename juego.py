@@ -83,11 +83,11 @@ jugador =  HijoProdigo(input("Ingrese su nombre: "))      #guardar lo que se esc
 
 print(f"{jugador.nombre} ha recibido su herencia") #100            
 print(f"Dispone de este monto: {jugador.dinero}")
-print(f"Incia con una dignidad de : {jugador.dignidad}")
-print(f"Incia con un hambre de : {jugador.hambre}")                
+print(f"Inicia con una dignidad de : {jugador.dignidad}")
+print(f"Inicia con un hambre de : {jugador.hambre}")                
 
 while jugador.dinero > 0:
-    print("“Sigues viviendo lejos de casa…”")
+    print("“Sigues viviendo lejos de casa…cuidate mucho”")
     # jugador.dinero -= 10  
     jugador.gastar_todo() 
     jugador.reflexionar()
