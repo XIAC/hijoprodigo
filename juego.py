@@ -12,7 +12,8 @@
 # print ("3. Ahorrar")
 
 # opcion = int(input("Elige una opcion: "))
-# if opcion == 1:
+# if opcion == 1:1
+
 #     dinero = 0
 #     dignidad -=20
 #     hambre += 50
@@ -48,36 +49,35 @@
 # dignidad
 # hambre
 # arrepentimiento
-class HijoProdigo : 
+class HijoProdigo:
     def __init__(self, nombre):
-        self.nombre =  nombre
+        self.nombre = nombre
         self.dinero = 100
         self.dignidad = 50
         self.hambre = 0
-        self.arrepentimiento =0 
-# gastar_todo()
-# invertir()
-# ahorrar()
-# trabajar()
-# reflexionar()
+        self.arrepentimiento = 0
+
     def gastar_todo(self):
-        self.dinero = 0
-        self.dignidad -=20
-        self.hambre += 50
-        
+        self.dinero -= 30
+        if self.dinero < 0:
+            self.dinero = 0
+        self.dignidad -= 10
+        self.hambre += 15
+
     def invertir(self):
         self.dinero += 20
-        print(f"has invertido sabiamente tu dinero : {self.dinero}")      
-        
+        print(f"Has invertido sabiamente tu dinero: {self.dinero}")
+
     def ahorrar(self):
         self.dinero += 20
-        
+
     def trabajar(self):
         self.dinero += 15
-    
+
     def reflexionar(self):
         if self.hambre > 40:
             self.arrepentimiento += 10
+
 
 jugador =  HijoProdigo(input("Ingrese su nombre: "))      #guardar lo que se escribe
 
@@ -87,13 +87,36 @@ print(f"Incia con una dignidad de : {jugador.dignidad}")
 print(f"Incia con un hambre de : {jugador.hambre}")                
 
 while jugador.dinero > 0:
-    print("“Sigues viviendo lejos de casa…”")
-    # jugador.dinero -= 10  
-    jugador.gastar_todo() 
-    jugador.reflexionar()
-    
-print("El dinero se acabo")              
-print("Su nivel de arrepentimiento esta en :" , jugador.arrepentimiento)      
+    print("\n¿Qué deseas hacer?")
+    print("1. Gastarlo todo")
+    print("2. Invertir")
+    print("3. Ahorrar")
+    print("4. Trabajar")
+    print("5. Reflexionar")
+    print("0. Salir")
+
+    opcion = input("Elige una opción: ")
+
+    if opcion == "1":
+        jugador.gastar_todo()
+    elif opcion == "2":
+        jugador.invertir()
+    elif opcion == "3":
+        jugador.ahorrar()
+    elif opcion == "4":
+        jugador.trabajar()
+    elif opcion == "5":
+        jugador.reflexionar()
+    elif opcion == "0":
+        break
+    else:
+        print("Opción inválida")
+
+    print(f"\n💰 Dinero: {jugador.dinero}")
+    print(f"😔 Dignidad: {jugador.dignidad}")
+    print(f"🍞 Hambre: {jugador.hambre}")
+    print(f"🙏 Arrepentimiento: {jugador.arrepentimiento}")
+  
                 
             
 # -----
