@@ -52,7 +52,7 @@ class HijoProdigo :
     def __init__(self, nombre):
         self.nombre =  nombre
         self.dinero = 100
-        self.dignidad = 50
+        self.dignidad = 60
         self.hambre = 0
         self.arrepentimiento =0 
 # gastar_todo()
