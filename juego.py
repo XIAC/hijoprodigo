@@ -48,6 +48,7 @@
 # dignidad
 # hambre
 # arrepentimiento
+
 class HijoProdigo : 
     def __init__(self, nombre):
         self.nombre =  nombre
@@ -55,11 +56,7 @@ class HijoProdigo :
         self.dignidad = 50
         self.hambre = 0
         self.arrepentimiento =0 
-# gastar_todo()
-# invertir()
-# ahorrar()
-# trabajar()
-# reflexionar()
+
     def gastar_todo(self):
         self.dinero = 0
         self.dignidad -=20
@@ -79,6 +76,16 @@ class HijoProdigo :
         if self.hambre > 40:
             self.arrepentimiento += 10
 
+    def mostrar_estado(self):
+        print("\n----- ESTADO DEL HIJO PRÓDIGO -----")
+        print("Nombre:", self.nombre)
+        print("Dinero:", self.dinero)
+        print("Dignidad:", self.dignidad)
+        print("Hambre:", self.hambre)
+        print("Arrepentimiento:", self.arrepentimiento)
+        print("----------------------------------")
+
+
 jugador =  HijoProdigo(input("Ingrese su nombre: "))      #guardar lo que se escribe
 
 print(f"{jugador.nombre} ha recibido su herencia") #100            
@@ -94,15 +101,50 @@ while jugador.dinero > 0:
     
 print("El dinero se acabo")              
 print("Su nivel de arrepentimiento esta en :" , jugador.arrepentimiento)      
-                
-            
-# -----
-opcion = int(input("Elige una opcion: "))
-if opcion == 1:
-    jugador.gastar_todo()
-elif opcion == 2:
-    jugador.invertir()
-elif opcion == 3:
-    jugador.ahorrar()
+
+print("\nEstado final luego de gastar todo:")
+jugador.mostrar_estado()
+
+
+print("\nEl hijo pródigo piensa en su futuro...")
+if jugador.arrepentimiento >= 10:
+    print("Decide regresar a casa arrepentido.")
 else:
-    print("Esta opcion es invalida")   
+    print("Decide seguir su vida lejos de casa.")
+
+# BUCLE DE MENÚ INTERACTIVO
+while True:
+    print("\n¿Qué deseas hacer ahora?")
+    print("1. Gastar todo")
+    print("2. Invertir")
+    print("3. Ahorrar")
+    print("4. Trabajar")
+    print("5. Ver estado")
+    print("0. Salir")
+
+    opcion = int(input("Elige una opcion: "))
+
+    if opcion == 1:
+        jugador.gastar_todo()
+        print("Has gastado todo tu dinero ")
+    elif opcion == 2:
+        jugador.invertir()
+    elif opcion == 3:
+        jugador.ahorrar()
+        print("Decidiste ahorrar ")
+    elif opcion == 4:
+        jugador.trabajar()
+        jugador.hambre += 5
+        print("Has trabajado duro ")
+    elif opcion == 5:
+        jugador.mostrar_estado()
+    elif opcion == 0:
+        print("Has decidido salir del juego.")
+        break
+    else:
+        print("Esta opcion es invalida")
+
+    jugador.reflexionar()
+
+print("\nGracias por jugar. Estado final:")
+jugador.mostrar_estado()
