@@ -79,7 +79,7 @@ class HijoProdigo :
         if self.hambre > 40:
             self.arrepentimiento += 10
 
-jugador =  HijoProdigo(input("Ingrese su nombre: "))      #guardar lo que se escribe
+jugador =  HijoProdigo(input("Ingrese   su nombre: "))      #guardar lo que se escribe
 
 print(f"{jugador.nombre} ha recibido su herencia") #100            
 print(f"Dispone de este monto: {jugador.dinero}")
