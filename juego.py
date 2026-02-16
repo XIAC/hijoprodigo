@@ -79,30 +79,42 @@ class HijoProdigo :
         if self.hambre > 40:
             self.arrepentimiento += 10
 
+    def obtener_estado(self):
+        #Devuelve una cadena con el estado actual del jugador.
+     return f"Nombre: {self.nombre}, Dinero: {self.dinero}, Dignidad: {self.dignidad}, Hambre: {self.hambre}, Arrepentimiento: {self.arrepentimiento}"
+
 jugador =  HijoProdigo(input("Ingrese su nombre: "))      #guardar lo que se escribe
 
 print(f"{jugador.nombre} ha recibido su herencia") #100            
 print(f"Dispone de este monto: {jugador.dinero}")
 print(f"Incia con una dignidad de : {jugador.dignidad}")
 print(f"Incia con un hambre de : {jugador.hambre}")                
-
+print("---------------------------------------------")
 while jugador.dinero > 0:
-    print("“Sigues viviendo lejos de casa…”")
-    # jugador.dinero -= 10  
-    jugador.gastar_todo() 
+    print("\n1. Gastar dinero")
+    print("2. Invertir")
+    print("3. Ahorrar")
+    print("4. Trabajar")
+    print("------------------------------------------")
+    print("“Sigues viviendo lejos de casa…”") 
+                    
+              
+    # -----
+    opcion = int(input("Elige una opcion: "))
+    if opcion == 1:
+        jugador.gastar_todo()
+    elif opcion == 2:
+        jugador.invertir()
+    elif opcion == 3:
+        jugador.ahorrar()
+    elif opcion == 4:
+        jugador.trabajar()
+    else:
+        print("Esta opcion es invalida")   
+
     jugador.reflexionar()
-    
+    print(jugador.obtener_estado())
+
+        
 print("El dinero se acabo")              
-print("Su nivel de arrepentimiento esta en :" , jugador.arrepentimiento)      
-                
-            
-# -----
-opcion = int(input("Elige una opcion: "))
-if opcion == 1:
-    jugador.gastar_todo()
-elif opcion == 2:
-    jugador.invertir()
-elif opcion == 3:
-    jugador.ahorrar()
-else:
-    print("Esta opcion es invalida")   
+print("Su nivel de arrepentimiento esta en :" , jugador.arrepentimiento)     
