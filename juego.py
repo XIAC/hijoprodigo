@@ -92,12 +92,12 @@ while jugador.dinero > 0:
     jugador.gastar_todo() 
     jugador.reflexionar()
     
-print("El dinero se acabo")              
-print("Su nivel de arrepentimiento esta en :" , jugador.arrepentimiento)      
+print("Su dinero se acabo")              
+print("Su nivel de arrepentimiento es :" , jugador.arrepentimiento)      
                 
             
 # -----
-opcion = int(input("Elige una opcion: "))
+opcion = int(input("Elige una opcion del 1 al 3: "))
 if opcion == 1:
     jugador.gastar_todo()
 elif opcion == 2:
@@ -105,4 +105,4 @@ elif opcion == 2:
 elif opcion == 3:
     jugador.ahorrar()
 else:
-    print("Esta opcion es invalida")   
+    print("Esta opcion no es valida")   
