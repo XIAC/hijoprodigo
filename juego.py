@@ -59,50 +59,83 @@ class HijoProdigo :
 # invertir()
 # ahorrar()
 # trabajar()
-# reflexionar()
+# reflexionar()      
+    def mostrar_estado(self):
+        print(f"\n📊 Estado de {self.nombre}:")
+        print(f"   💰 Dinero: {self.dinero}")
+        print(f"   🎖️  Dignidad: {self.dignidad}")
+        print(f"   🍗 Hambre: {self.hambre}")
+        print(f"   😔 Arrepentimiento: {self.arrepentimiento}\n")
+        
     def gastar_todo(self):
         self.dinero = 0
-        self.dignidad -=20
+        self.dignidad -= 20
         self.hambre += 50
+        print("🎉 Gastaste todo en fiestas...")
         
     def invertir(self):
         self.dinero += 20
-        print(f"has invertido sabiamente tu dinero : {self.dinero}")      
+        print(f"📈 Has invertido sabiamente. Dinero actual: {self.dinero}")
         
     def ahorrar(self):
         self.dinero += 20
+        print(f"🏦 Has ahorrado. Dinero actual: {self.dinero}")
         
     def trabajar(self):
         self.dinero += 15
-    
+        self.hambre += 5
+        print("💼 Trabajaste duro...")
+        
     def reflexionar(self):
         if self.hambre > 40:
             self.arrepentimiento += 10
+            print("🤔 Estás reflexionando sobre tus decisiones...")
 
-jugador =  HijoProdigo(input("Ingrese su nombre: "))      #guardar lo que se escribe
+# Inicio del juego
+jugador = HijoProdigo(input("Ingrese su nombre: "))
 
-print(f"{jugador.nombre} ha recibido su herencia") #100            
-print(f"Dispone de este monto: {jugador.dinero}")
-print(f"Incia con una dignidad de : {jugador.dignidad}")
-print(f"Incia con un hambre de : {jugador.hambre}")                
+print(f"\n🎭 {jugador.nombre} ha recibido su herencia de 100 monedas")
+jugador.mostrar_estado()
 
-while jugador.dinero > 0:
-    print("“Sigues viviendo lejos de casa…”")
-    # jugador.dinero -= 10  
-    jugador.gastar_todo() 
-    jugador.reflexionar()
+# Bucle principal del juego
+while jugador.dinero > 0 and jugador.arrepentimiento < 50:
+    print("=" * 40)
+    print("¿Qué deseas hacer?")
+    print("1. Gastar todo en fiestas")
+    print("2. Invertir")
+    print("3. Ahorrar")
+    print("4. Trabajar")
+    print("5. Ver mi estado")
     
-print("El dinero se acabo")              
-print("Su nivel de arrepentimiento esta en :" , jugador.arrepentimiento)      
-                
-            
-# -----
-opcion = int(input("Elige una opcion: "))
-if opcion == 1:
-    jugador.gastar_todo()
-elif opcion == 2:
-    jugador.invertir()
-elif opcion == 3:
-    jugador.ahorrar()
+    try:
+        opcion = int(input("\nElige una opción (1-5): "))
+    except ValueError:
+        print("⚠️  Opción inválida")
+        continue
+    
+    if opcion == 1:
+        jugador.gastar_todo()
+    elif opcion == 2:
+        jugador.invertir()
+    elif opcion == 3:
+        jugador.ahorrar()
+    elif opcion == 4:
+        jugador.trabajar()
+    elif opcion == 5:
+        jugador.mostrar_estado()
+        continue
+    else:
+        print("⚠️  Opción inválida")
+        continue
+    
+    jugador.reflexionar()
+    jugador.mostrar_estado()
+
+# Fin del juego
+print("\n" + "=" * 40)
+if jugador.arrepentimiento >= 50:
+    print(f"🏠 {jugador.nombre} ha decidido volver a casa arrepentido...")
 else:
-    print("Esta opcion es invalida")   
+    print("💸 ¡Te quedaste sin dinero!")
+    
+jugador.mostrar_estado()
